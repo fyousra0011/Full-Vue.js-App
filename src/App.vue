@@ -1,77 +1,45 @@
 <template>
-
   <div class="app-container">
 
     <header class="app-header">
+      <h1>My Vue Todo Board</h1>
 
-      <div class="header-content">
-
-        <h1>Vue Todo Board</h1>
-
-        <nav>
-
-          <RouterLink to="/">
-            Home
-          </RouterLink>
-
-          <RouterLink to="/todos">
-            Todos
-          </RouterLink>
-
-        </nav>
-
-      </div>
-
+      <nav>
+        <RouterLink to="/">Home</RouterLink>
+        <RouterLink to="/todos">Todos</RouterLink>
+      </nav>
     </header>
 
-    <main class="main-content">
+    <main>
       <RouterView />
     </main>
 
   </div>
-
 </template>
 
 <style scoped>
+.app-container {
+  font-family: Arial, sans-serif;
+}
 
 .app-header {
   background: #2563eb;
   color: white;
-  padding: 1rem 2rem;
+  padding: 1rem;
 }
 
-.header-content {
-  max-width: 1000px;
-  margin: 0 auto;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+nav {
+  margin-top: 0.5rem;
 }
 
 nav a {
   color: white;
-  margin-left: 1rem;
-  font-weight: bold;
+  text-decoration: none;
+  margin-right: 1rem;
 }
 
 nav a.router-link-active {
+  font-weight: bold;
   text-decoration: underline;
 }
-
-.main-content {
-  max-width: 1000px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-}
-
-@media (max-width: 700px) {
-
-  .header-content {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-}
-
 </style>
