@@ -1,9 +1,7 @@
 <script setup>
 
 import { computed } from 'vue'
-
 import { useRoute } from 'vue-router'
-
 import { useTodosStore } from '../stores/todos'
 
 const route = useRoute()
@@ -12,9 +10,9 @@ const store = useTodosStore()
 
 const todoId = parseInt(route.params.id)
 
-const foundTodo = computed(function() {
+const foundTodo = computed(function () {
 
-  return store.todos.find(function(todo) {
+  return store.todos.find(function (todo) {
     return todo.id === todoId
   })
 
@@ -44,7 +42,7 @@ const foundTodo = computed(function() {
         <strong>Status:</strong>
 
         <span v-if="foundTodo.completed">
-          Completed 
+          Completed ✅
         </span>
 
         <span v-else>
@@ -69,11 +67,8 @@ const foundTodo = computed(function() {
 
 .detail-page {
   background: white;
-
   padding: 2rem;
-
   border-radius: 10px;
-
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 

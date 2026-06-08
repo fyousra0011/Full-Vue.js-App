@@ -1,56 +1,86 @@
 import { defineStore } from 'pinia'
 
-export const useTodosStore = defineStore('todos', {
+function saveTodos(todos) {
+  localStorage.setItem(
+    'todos',
+    JSON.stringify(todos)
+  )
+}
 
-  state: () => ({
-    todos: [
-      {
-        id: 1,
-        text: 'Learn Vue Router',
-        completed: false
+function loadTodos() {
+
+  const savedTodos =
+    localStorage.getItem('todos')
+
+  if (savedTodos) {
+    return JSON.parse(savedTodos)
+  }
+
+  return [
+    {
+      id: 1,
+      text: 'Learn Vue Router',
+      completed: false
+    },
+    {
+      id: 2,
+      text: 'Learn Pinia',
+      completed: false
+    }
+  ]
+}
+
+export const useTodosStore = defineStore(
+  'todos',
+  {
+
+    state: () => ({
+      todos: loadTodos()
+    }),
+
+    actions: {
+
+      addTodo(todoText) {
+
+        const newTodo = {
+          id: Date.now(),
+          text: todoText,
+          completed: false
+        }
+
+        this.todos.push(newTodo)
+
+        saveTodos(this.todos)
       },
 
-      {
-        id: 2,
-        text: 'Practice Pinia',
-        completed: true
+      removeTodo(todoId) {
+
+        this.todos = this.todos.filter(
+          function(todo) {
+            return todo.id !== todoId
+          }
+        )
+
+        saveTodos(this.todos)
+      },
+
+      toggleTodo(todoId) {
+
+        const foundTodo =
+          this.todos.find(function(todo) {
+            return todo.id === todoId
+          })
+
+        if (foundTodo) {
+
+          foundTodo.completed =
+            !foundTodo.completed
+
+          saveTodos(this.todos)
+        }
       }
-    ],
 
-    nextId: 3
-  }),
-
-  actions: {
-
-    addTodo(todoText) {
-
-      this.todos.push({
-        id: this.nextId,
-        text: todoText,
-        completed: false
-      })
-
-      this.nextId++
-    },
-
-    removeTodo(todoId) {
-
-      this.todos = this.todos.filter(function(todo) {
-        return todo.id !== todoId
-      })
-    },
-
-    toggleTodo(todoId) {
-
-      const foundTodo = this.todos.find(function(todo) {
-        return todo.id === todoId
-      })
-
-      if (foundTodo) {
-        foundTodo.completed = !foundTodo.completed
-      }
     }
 
   }
-
-})
+)

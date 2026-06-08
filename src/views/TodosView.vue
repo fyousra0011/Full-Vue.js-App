@@ -31,9 +31,9 @@ function toggleTodo(todoId) {
   store.toggleTodo(todoId)
 }
 
-const filteredTodos = computed(function() {
+const filteredTodos = computed(function () {
 
-  return store.todos.filter(function(todo) {
+  return store.todos.filter(function (todo) {
 
     return todo.text
       .toLowerCase()
@@ -43,9 +43,9 @@ const filteredTodos = computed(function() {
 
 })
 
-const completedCount = computed(function() {
+const completedCount = computed(function () {
 
-  return store.todos.filter(function(todo) {
+  return store.todos.filter(function (todo) {
     return todo.completed
   }).length
 
@@ -61,7 +61,10 @@ const completedCount = computed(function() {
 
     <div class="stats-section">
 
-      <p>Total Todos: {{ store.todos.length }}</p>
+      <p>
+        Total Todos:
+        {{ store.todos.length }}
+      </p>
 
       <p>
         Completed:
@@ -86,7 +89,6 @@ const completedCount = computed(function() {
         v-model="newTodo"
         type="text"
         placeholder="Enter a new todo"
-
         @keydown.enter="addNewTodo"
       >
 
@@ -96,24 +98,20 @@ const completedCount = computed(function() {
 
     </div>
 
-    <div v-if="filteredTodos.length === 0"
-         class="empty-state">
-
+    <div
+      v-if="filteredTodos.length === 0"
+      class="empty-state"
+    >
       No matching todos found.
-
     </div>
 
     <ul v-else>
 
       <TodoItem
         v-for="todo in filteredTodos"
-
         :key="todo.id"
-
         :todo="todo"
-
         @delete-todo="deleteTodo"
-
         @toggle-todo="toggleTodo"
       />
 
@@ -127,7 +125,6 @@ const completedCount = computed(function() {
 
 .todos-page {
   background: white;
-
   padding: 2rem;
 
   border-radius: 10px;
@@ -186,9 +183,7 @@ ul {
 
 .empty-state {
   text-align: center;
-
   padding: 2rem;
-
   color: #6b7280;
 }
 

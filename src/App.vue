@@ -1,6 +1,21 @@
+<script setup>
+
+import { ref } from 'vue'
+
+const darkMode = ref(false)
+
+function toggleDarkMode() {
+  darkMode.value = !darkMode.value
+}
+
+</script>
+
 <template>
 
-  <div class="app-container">
+  <div
+    class="app-container"
+    :class="{ dark: darkMode }"
+  >
 
     <header class="app-header">
 
@@ -20,6 +35,13 @@
 
         </nav>
 
+        <button
+          class="theme-btn"
+          @click="toggleDarkMode"
+        >
+          {{ darkMode ? '☀ Light' : '🌙 Dark' }}
+        </button>
+
       </div>
 
     </header>
@@ -27,6 +49,10 @@
     <main class="main-content">
       <RouterView />
     </main>
+
+    <footer class="footer">
+      Built with Vue 3 + Pinia + Vue Router
+    </footer>
 
   </div>
 
@@ -47,6 +73,25 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+.app-container.dark {
+  background: #111827;
+  color: white;
+  min-height: 100vh;
+}
+
+.theme-btn {
+  background: white;
+  color: black;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
 }
 
 nav a {
